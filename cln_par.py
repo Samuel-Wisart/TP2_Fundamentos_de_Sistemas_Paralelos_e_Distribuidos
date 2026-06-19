@@ -1,3 +1,13 @@
+"""
+Cliente para o serviço de Pares.
+Comandos suportados:
+- I,chave,valor: insere um par (retorna 0 ou -1)
+- C,chave: consulta valor (retorna o valor ou vazio)
+- A,service_id: ativa o servidor passando service_id (retorna inteiro)
+- T: termina o servidor (retorna número de chaves)
+Linhas inválidas são ignoradas.
+"""
+
 import sys
 
 import grpc

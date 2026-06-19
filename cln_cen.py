@@ -1,3 +1,14 @@
+"""
+Cliente para o servidor Centralizado.
+Implementa consulta de dois níveis:
+1. Consulta o servidor central para localizar o servidor que contém a chave
+2. Se encontrado, consulta o servidor de pares para obter o valor
+Comandos suportados:
+- C,chave: consulta (retorna "service_id:valor" se encontrado)
+- T: termina (retorna número de chaves registradas)
+Linhas inválidas são ignoradas.
+"""
+
 import sys
 
 import grpc

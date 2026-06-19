@@ -1,3 +1,12 @@
+"""
+Servidor Centralizado para mapeamento de chaves a servidores de pares.
+Implementa um diretório que associa cada chave ao servidor que a armazena.
+Operações:
+- Register: registra uma lista de chaves associadas a um servidor de pares
+- Map: consulta qual servidor contém uma chave
+- Terminate: encerra o servidor centralizado
+"""
+
 import sys
 import threading
 from concurrent import futures
@@ -9,6 +18,12 @@ import rpcsvc_pb2_grpc
 
 
 class CentralizerService(rpcsvc_pb2_grpc.CentralizerServicer):
+    """
+    Mantém um diretório centralizado de chaves.
+    Cada chave é mapeada para o identificador do servidor que a contém.
+    Quando há colisão (mesma chave registrada por múltiplos servidores),
+    o último registro sobrescreve os anteriores.
+    """
     def __init__(self):
         self._directory = {}
         self._lock = threading.Lock()

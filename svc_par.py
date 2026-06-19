@@ -1,3 +1,10 @@
+"""
+Servidor de Pares (chave,valor) usando gRPC
+Suporta dois modos de operação:
+- Modo 1: Servidor independente com ativação que retorna apenas 0
+- Modo 2: Servidor que se registra em um servidor centralizado quando ativado
+"""
+
 import sys
 import threading
 from concurrent import futures
@@ -11,6 +18,13 @@ import rpcsvc_pb2_grpc
 
 
 class PairStoreService(rpcsvc_pb2_grpc.PairStoreServicer):
+    """
+    Implementa o serviço de armazenamento de pares (chave,valor).
+    - Insert: armazena um par, retorna 0 se sucesso, -1 se chave já existe
+    - Query: retorna valor associado à chave, ou "" se não existe
+    - Activate: em modo 1 retorna 0; em modo 2 registra chaves no servidor central
+    - Terminate: retorna número de chaves e encerra o servidor
+    """
     def __init__(self, mode: int, port: int):
         self._mode = mode
         self._port = port
